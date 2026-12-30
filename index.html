@@ -14,9 +14,13 @@
     font-size: 1.125rem; line-height: 1.8; word-break: keep-all; overflow-wrap: break-word;
   }
   .wrap { max-width: 62rem; margin: 0 auto; padding: 0 1.5rem; }
-  header { background: var(--ink); color: #fff; padding: 6rem 0 5rem; }
-  h1 { font-size: clamp(2.75rem, 10vw, 6.5rem); line-height: 1.02; letter-spacing: -0.03em; font-weight: 800; }
-  header p { margin-top: 1.75rem; font-size: 1.3rem; color: #d5dcec; }
+  header {
+    background: linear-gradient(to bottom, rgba(16,24,48,.1) 0%, rgba(16,24,48,.2) 38%, rgba(16,24,48,.82) 72%, rgba(16,24,48,.94) 100%), var(--ink) url("hero.jpg") center / cover no-repeat;
+    color: #fff; min-height: max(34rem, min(46vw, 88vh)); display: flex; align-items: flex-end; padding: 16rem 0 3rem;
+  }
+  header .wrap { width: 100%; }
+  h1 { font-size: clamp(2.75rem, 7vw, 5.5rem); line-height: 1.02; letter-spacing: -0.03em; font-weight: 800; }
+  header p { margin-top: 1rem; font-size: 1.3rem; color: #fff; }
   /* 태권도 띠 색 순서 */
   .belt { display: flex; height: 14px; }
   .belt i { flex: 1; }
