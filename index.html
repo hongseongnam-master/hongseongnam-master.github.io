@@ -40,6 +40,12 @@
   .contact dd { margin: 0; font-size: 1.4rem; font-weight: 700; overflow-wrap: anywhere; }
   .contact a { color: var(--red); text-underline-offset: .25em; }
   .contact a:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; }
+  .give { margin-top: 3rem; padding: 1.75rem; background: var(--tint); border-radius: 4px; max-width: 36rem; }
+  .give p { color: var(--soft); }
+  .give .acct { color: var(--ink); font-size: 1.4rem; font-weight: 700; }
+  .num { white-space: nowrap; }
+  .give button { margin: 1rem .75rem 0 0; padding: .6rem 1.2rem; font: inherit; font-weight: 700; color: #fff; background: var(--ink); border: 0; border-radius: 4px; cursor: pointer; }
+  .give button:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
   footer { border-top: 1px solid #d3d9e5; padding: 1.75rem 0; font-size: 1rem; color: var(--soft); }
 </style>
 </head>
@@ -83,9 +89,24 @@
         <div><dt>우간다 전화</dt><dd><a href="tel:+256780868701">+256 780 868 701</a></dd></div>
         <div><dt>한국 전화</dt><dd><a href="tel:+821048134064">+82 10 4813 4064</a></dd></div>
       </dl>
+      <div class="give">
+        <h3>함께하시려면</h3>
+        <p>기부금 연말정산 계좌</p>
+        <p class="acct">신한은행 <span class="num">322 901000 02933</span></p>
+        <p>예금주: 예수전도단</p>
+        <button type="button" id="copy">계좌번호 복사</button>
+        <span id="copied" role="status"></span>
+      </div>
     </div>
   </section>
 </main>
 <footer><div class="wrap">New Spirit Ministry in Uganda</div></footer>
+<script>
+document.getElementById('copy').addEventListener('click', async () => {
+  const out = document.getElementById('copied');
+  try { await navigator.clipboard.writeText('32290100002933'); out.textContent = '복사했습니다'; }
+  catch (e) { out.textContent = '번호를 길게 눌러 복사해 주세요'; }
+});
+</script>
 </body>
 </html>
