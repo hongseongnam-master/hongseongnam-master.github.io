@@ -133,7 +133,3 @@ document.getElementById('copy').addEventListener('click', async () => {
 </script>
 </body>
 </html>
-<!-- test
-{% assign t = site.static_files | where_exp: "f", "f.path contains '/images/'" | sort: "name" | reverse %}{% for f in t %}{{ f.path | uri_escape }}|{{ f.basename | replace: "_", " " | escape }}|{{ f.extname | remove: "." | upcase }}
-{% endfor %}{{ "/letters/2026-12 우간다 기도편지.pdf" | uri_escape }}
--->
