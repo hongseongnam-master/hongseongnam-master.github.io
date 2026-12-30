@@ -43,12 +43,14 @@
   .letters a { color: var(--red); font-size: 1.25rem; font-weight: 700; text-underline-offset: .25em; overflow-wrap: anywhere; }
   .letters a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
   .letters span { color: var(--soft); font-size: 1rem; }
-  .contact { display: grid; gap: 1.75rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+  .pair { display: grid; gap: 3.5rem 2rem; }
+  @media (min-width: 40rem) { .pair { grid-template-columns: 1fr 1fr; } }
+  .contact { display: grid; gap: 1.25rem; }
   .contact dt { font-size: 1rem; color: var(--soft); }
-  .contact dd { margin: 0; font-size: 1.4rem; font-weight: 700; overflow-wrap: anywhere; }
+  .contact dd { margin: 0; font-size: 1.25rem; font-weight: 700; overflow-wrap: anywhere; }
   .contact a { color: var(--red); text-underline-offset: .25em; }
   .contact a:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; }
-  .give { margin-top: 3rem; padding: 1.75rem; background: var(--tint); border-radius: 4px; max-width: 36rem; }
+  .give { padding: 1.75rem; background: var(--tint); border-radius: 4px; max-width: 36rem; }
   .give p { color: var(--soft); }
   .give .acct { color: var(--ink); font-size: 1.4rem; font-weight: 700; }
   .num { white-space: nowrap; }
@@ -104,7 +106,8 @@
     </div>
   </section>
   <section>
-    <div class="wrap">
+    <div class="wrap pair">
+      <div>
       <h2>연락처</h2>
       <dl class="contact">
         <div><dt>이메일</dt><dd><a href="mailto:hongseongnam@gmail.com">hongseongnam@gmail.com</a></dd></div>
@@ -112,6 +115,9 @@
         <div><dt>우간다 전화</dt><dd><a href="tel:+256780868701">+256 780 868 701</a></dd></div>
         <div><dt>한국 전화</dt><dd><a href="tel:+821048134064">+82 10 4813 4064</a></dd></div>
       </dl>
+      </div>
+      <div>
+      <h2>후원계좌</h2>
       <div class="give">
         <h3>함께하시려면</h3>
         <p>기부금 연말정산 계좌</p>
@@ -119,6 +125,7 @@
         <p>예금주: 예수전도단</p>
         <button type="button" id="copy">계좌번호 복사</button>
         <span id="copied" role="status"></span>
+      </div>
       </div>
     </div>
   </section>
