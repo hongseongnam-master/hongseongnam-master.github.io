@@ -318,7 +318,7 @@ footer a{color:#f3d777}
  <div class="wrap">
   <div class="kick">Mission in Numbers</div>
   <h2><span class="ko">숫자로 보는 선교</span><span class="en">Mission in numbers</span></h2>
-  <p class="lead"><span class="ko">모든 수치에는 기준 시점을 함께 적었습니다. 누적 인원이 아니라 그 시점의 숫자입니다.</span><span class="en">Each figure shows when it was reported; these are not cumulative totals.</span></p>
+  <p class="lead"><span class="ko">모든 수치에는 기준 시점을 함께 적었습니다.</span><span class="en">Each figure shows the date it refers to.</span></p>
   <div class="nums" id="nums"></div>
  </div>
 </section>
@@ -512,7 +512,7 @@ const nums=[
  ['2015','',T('우간다 선교 시작','Uganda mission began'),T('진자 정착','Settled in Jinja')],
  ['7단','7th Dan',T('국기원 태권도','Kukkiwon taekwondo'),T('연합뉴스 2026.12 보도 기준','Per Yonhap, Dec 2026')],
  ['약 300명','≈300',T('태권도 수련생','Taekwondo students'),T('2023년 6월 현지 언론 보도 당시','Per Ugandan press, June 2023')],
- ['20명','20',T('승단 세미나로 배출한 유단자','New black belts from one grading seminar'),T('2026년 · 태권도진흥재단 지원','2026, with foundation support')],
+ ['44명','44',T('2026년까지 배출된 유단자','Black belts raised up through 2026'),T('누적 인원 · 2026년 기준','Cumulative total as of 2026')],
  ['400~500명','400–500',T('토요 급식 어린이','Children fed each Saturday'),T('선교사 인터뷰 기준(2026)','Per missionary interview, 2026')]
 ];
 $('nums').innerHTML=nums.map(([k,e,l,s])=>`<div><strong>${T(k,e)}</strong><span class="l">${l}</span><small>${s}</small></div>`).join('');
