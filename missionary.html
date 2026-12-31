@@ -331,7 +331,7 @@ footer a{color:#f3d777}
  <div class="wrap">
   <div class="kick">Our Ministries</div>
   <h2><span class="ko">주요 선교 사역</span><span class="en">Our ministries</span></h2>
-  <p class="lead"><span class="ko">태권도에서 시작해 밥상과 기도, 교육으로 이어진 일곱 갈래의 섬김입니다.</span><span class="en">Seven strands of service that began with taekwondo and grew into meals, prayer and education.</span></p>
+  <p class="lead"><span class="ko">태권도에서 시작해 밥상과 기도, 교육으로 이어진 여덟 갈래의 섬김입니다.</span><span class="en">Eight strands of service that began with taekwondo and grew into meals, prayer and education.</span></p>
   <div class="mins" id="mins"></div>
  </div>
 </section>
@@ -555,6 +555,7 @@ const mins=[
  ['meals.jpg','식탁에 둘러앉아 식사하는 어린이들',T('어린이 급식','Feeding Ministry'),T('매주 토요일 400~500명의 아이에게 식사를 나눕니다. 한 끼는 배고픔을 넘어, 아이들이 배움과 꿈을 이어가게 하는 사랑입니다.','Every Saturday 400–500 children share a meal — love that lets them keep learning and dreaming.'),T('“너희가 먹을 것을 주라” — 마가복음 6:37','“You give them something to eat.” — Mark 6:37'),mealHtml],
  ['relief.jpg','식량 자루를 받아 이고 돌아가는 주민들',T('구제','Relief'),T('어려운 가정과 소외된 이웃을 돌봅니다. 일방적 지원을 넘어 공동체가 존엄과 자립의 힘을 되찾도록 돕습니다.','Caring for struggling families while helping communities regain dignity and self-reliance.'),'',reliefHtml],
  ['school-prayer-0.jpg','둥글게 서서 함께 기도하는 학생들',T('학교 기도 운동','School Prayer Movement'),T('진자 지역 학교를 중심으로 다음 세대가 말씀과 기도 안에서 자라도록 기도 운동을 펼칩니다.','A prayer movement in Jinja schools so the next generation grows in the Word and prayer.'),'',schoolHtml],
+ ['intercession-10.jpg','2026년 캠프 현수막 아래에서 찬양을 인도하는 찬양팀과 참가자들',T('캠프 사역','Camp Ministry'),T('교사 캠프, 청소년 캠프, 선교 캠프를 엽니다. 함께 예배하고 찬양하고 기도하며, 하나님의 빛을 비추는 사람으로 일어서도록 돕습니다.','We hold teachers\' camps, youth camps and mission camps, where people worship, sing and pray together and are encouraged to rise and shine God\'s light.'),T('“일어나라 빛을 발하라” — 이사야 60:1','“Arise, shine, for your light has come.” — Isaiah 60:1'),' '],
  ['scholarship.jpg','장학증서를 들어 보이는 태권도 제자들과 홍성남·김명선 선교사',T('장학금','Scholarships'),T('가난 때문에 학업을 멈출 위기의 중·고등학생과 대학생에게 장학금을 지원합니다.','Helping secondary school and university students continue their studies when poverty threatens to stop them.'),'',gradHtml]
 ];
 $('mins').innerHTML=mins.map(([f,a,h,p,v,g])=>`<article class="min${g?' full':''}">${f?`<figure class="photo"><img src="images/${f}" loading="lazy" alt="${a}"></figure>`:''}<div class="t"><h3>${h}</h3><p>${p}</p>${v?`<p class="verse">${v}</p>`:''}</div>${g||''}</article>`).join('');
