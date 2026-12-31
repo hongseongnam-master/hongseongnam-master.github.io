@@ -176,6 +176,14 @@ ol.pray li::before{content:counter(p);font-family:var(--serif);font-weight:800;f
 .bank .no{font-family:var(--serif);font-weight:800;font-size:clamp(22px,5vw,32px);color:var(--ink);line-height:1.5}
 .bank .no span{white-space:nowrap}
 .bank button{margin-top:16px}
+.banks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+@media(max-width:860px){.banks{grid-template-columns:minmax(0,1fr)}}
+.banks .bank{max-width:none}
+.abroad{border:1px solid var(--line)}
+.abroad dl{margin:0}
+.abroad dl div{padding:9px 0;border-top:1px solid var(--line)}
+.abroad dt{font-size:14px;color:var(--mute)}
+.abroad dd{margin:0;font-weight:700;overflow-wrap:anywhere}
 .acct{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin:18px 0 24px}
 .acct div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 .acct small{display:block;color:var(--mute);font-size:14px}
@@ -403,12 +411,27 @@ footer a{color:#f3d777}
   <div class="kick">Support Our Mission</div>
   <h2><span class="ko">당신의 작은 나눔이<br>한 아이의 내일을 바꿉니다</span><span class="en">Your small gift can change a child's tomorrow</span></h2>
   <div class="areas" id="areas"></div>
+  <div class="banks">
   <div class="bank">
    <p><span class="ko">후원계좌</span><span class="en">Bank account (Korea)</span></p>
    <p class="no"><span class="ko">신한은행</span><span class="en">Shinhan Bank</span> <span>322 901000 02933</span></p>
    <p><span class="ko">예금주: 예수전도단</span><span class="en">Account holder: 예수전도단 (YWAM Korea)</span></p>
    <button type="button" class="btn solid" id="copyAcct"><span class="ko">계좌번호 복사</span><span class="en">Copy account number</span></button>
    <div class="toast" id="t3" role="status"></div>
+  </div>
+  <div class="bank abroad">
+   <h3><span class="ko">해외에서 후원하시려면</span><span class="en">Giving from outside Korea</span></h3>
+   <dl lang="en">
+    <div><dt>Bank name</dt><dd>Shinhan Bank, Seoul, Korea</dd></div>
+    <div><dt>Bank address</dt><dd>#20 Sejong-daero 9-gil, Jung-gu, Seoul, Korea</dd></div>
+    <div><dt>SWIFT code</dt><dd>SHBKKRSE</dd></div>
+    <div><dt>Account number</dt><dd>322-901000-02933</dd></div>
+    <div><dt>Account holder</dt><dd>YESUJEONDODAN</dd></div>
+    <div><dt>Account holder’s address</dt><dd>YWAM Korea, 14 Sillim-ro 7na-gil, Gwanak-gu, Seoul, Korea</dd></div>
+   </dl>
+   <button type="button" id="copyWire"><span class="ko">해외 송금 정보 모두 복사</span><span class="en">Copy all details</span></button>
+   <div class="toast" id="t4" role="status"></div>
+  </div>
   </div>
  </div>
 </section>
@@ -610,6 +633,7 @@ const kakao='복사했습니다. 카카오톡 대화창에 붙여넣으세요.';
 $('copyPray').addEventListener('click',()=>copy(prayText(),$('t1'),kakao));
 $('copyLink').addEventListener('click',()=>copy(url(),$('t2'),kakao));
 $('copyAcct').addEventListener('click',()=>copy('32290100002933',$('t3'),'계좌번호를 복사했습니다.'));
+$('copyWire').addEventListener('click',()=>copy([...document.querySelectorAll('.abroad dl div')].map(d=>d.children[0].textContent+': '+d.children[1].textContent).join('\n'),$('t4'),'해외 송금 정보를 복사했습니다.'));
 $('waPray').addEventListener('click',e=>{e.currentTarget.href='https://wa.me/?text='+encodeURIComponent(prayText())});
 $('waShare').addEventListener('click',e=>{e.currentTarget.href='https://wa.me/?text='+encodeURIComponent((isKo()?'홍성남·김명선 선교사 우간다 선교 ':'Hong & Kim Uganda Mission ')+url())});
 $('mailShare').addEventListener('click',e=>{e.currentTarget.href='mailto:?subject='+encodeURIComponent(isKo()?'우간다 선교 소식':'Uganda Mission')+'&body='+encodeURIComponent(url())});
