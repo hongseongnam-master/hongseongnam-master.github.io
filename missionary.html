@@ -124,7 +124,7 @@ ul.facts li:first-child{border-top:0}
 .min .grads .g4,.min .grads .g5,.min .grads .g6{aspect-ratio:13/6}
 .min .five .photo,.min .six .photo{aspect-ratio:16/9}
 .min .seven .photo{aspect-ratio:2/1}
-.min .seven .photo:nth-of-type(-n+4){grid-column:span 3}
+.min .seven .photo:nth-of-type(-n+4),.min .ten .photo:nth-of-type(-n+4){grid-column:span 3}
 .min .five .photo:nth-of-type(-n+2){grid-column:span 3}
 @media(max-width:980px){.mins .min.full{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.min.full .t{padding:22px 24px 6px}.min.full h3{font-size:21px}.grads{padding:16px;gap:8px}.min .grads .photo{grid-column:span 6}.min .grads .g2,.min .grads .g3,.min .six .photo,.min .five .photo:nth-of-type(n+2),.min .seven .photo:nth-of-type(n+2){grid-column:span 3}.min .five .photo:nth-of-type(1),.min .seven .photo:nth-of-type(1){grid-column:span 6}}
@@ -536,8 +536,9 @@ $('nums').innerHTML=nums.map(([k,e,l,s])=>`<div><strong>${T(k,e)}</strong><span 
 const grads=['졸업생들과 가족, 홍성남 선교사','졸업생과 가족, 홍성남·김명선 선교사 부부','졸업생과 가족, 홍성남 선교사','졸업생 두 명과 홍성남 선교사','졸업생과 가족, 홍성남 선교사','졸업생과 가족들, 홍성남 선교사'];
 const tkds=['나무 아래 모여 주먹을 들어 보이는 태권도 수련생들과 홍성남 선교사','힘차게 주먹을 든 수련생들과 홍성남 선교사','야외에서 품새를 훈련하는 수련생들과 지도하는 홍성남 선교사','강당에서 발차기를 훈련하는 수련생들','두 손을 들고 함께 기도하는 어린이들과 홍성남 선교사','야외에서 손을 들고 함께 기도하는 수련생들','강당에 모여 말씀을 듣는 수련생들'];
 const tkdHtml=`<div class="grads seven"><h4>${T('태권도 훈련과 기도','Training and prayer')}</h4>${tkds.map((a,i)=>`<figure class="photo"><img src="images/taekwondo-${i+1}.jpg" loading="lazy" alt="${a}"></figure>`).join('')}</div>`;
-const prayers=['천막 아래에서 손을 들고 간절히 기도하는 사람들','무대에서 두 손을 들고 예배를 인도하는 김명선 선교사와 찬양팀','예배당을 가득 메우고 앉은 사람들','풍선으로 꾸민 천막 아래 모여 손뼉 치며 찬양하는 사람들','천막 아래 모여 말씀을 듣는 사람들','부활절에 모여 함께 예배하는 사람들'];
-const prayerHtml=`<div class="grads six"><h4>${T('함께 드리는 기도와 예배','Praying and worshipping together')}</h4>${prayers.map((a,i)=>`<figure class="photo"><img src="images/intercession-${i+1}.jpg" loading="lazy" alt="${a}"></figure>`).join('')}</div>`;
+const prayers=['천막 아래에서 손을 들고 간절히 기도하는 사람들','무대에서 두 손을 들고 예배를 인도하는 김명선 선교사와 찬양팀','예배당을 가득 메우고 앉은 사람들','풍선으로 꾸민 천막 아래 모여 손뼉 치며 찬양하는 사람들','천막 아래 모여 말씀을 듣는 사람들','부활절에 모여 함께 예배하는 사람들','두 손을 든 사람들과 함께 기도를 인도하는 김명선 선교사','천막을 가득 메우고 두 손 들어 기도하는 사람들','눈을 감고 손을 들어 간절히 기도하는 사람들','2026년 캠프 현수막 아래에서 찬양을 인도하는 찬양팀'];
+const prayerOrder=[7,8,9,10,1,2,3,4,5,6];
+const prayerHtml=`<div class="grads six ten"><h4>${T('함께 드리는 기도와 예배','Praying and worshipping together')}</h4>${prayerOrder.map(n=>`<figure class="photo"><img src="images/intercession-${n}.jpg" loading="lazy" alt="${prayers[n-1]}"></figure>`).join('')}</div>`;
 const kids=['천막 아래에서 풍선을 들고 뛰노는 어린이들','두 손을 모으고 기도하는 어린이들','잔디밭에 앉아 그림책을 읽는 어린이들','마당에 모여 두 손을 모으고 기도하는 어린이들','한자리에 모여 이야기에 귀 기울이는 어린이들','예배당에서 두 손을 들고 찬양하는 어린이들'];
 const kidHtml=`<div class="grads six"><h4>${T('아이들과 함께한 시간','Time with the children')}</h4>${kids.map((a,i)=>`<figure class="photo"><img src="images/children-${i+1}.jpg" loading="lazy" alt="${a}"></figure>`).join('')}</div>`;
 const meals=['풀밭에 둘러앉아 밥을 먹으며 활짝 웃는 어린이들','급식을 기다리며 손을 흔드는 어린이들','식탁에 앉아 포쇼와 콩을 먹는 어린이들','접시에 음식을 받는 어린이와 청소년들','음식을 받는 태권도 수련생들','식당 안 식탁과 바닥에 가득 앉아 식사하는 어린이들'];
