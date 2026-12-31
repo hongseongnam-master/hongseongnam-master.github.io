@@ -113,6 +113,14 @@ ul.facts li:first-child{border-top:0}
 .min .photo{aspect-ratio:16/9;border-radius:0}
 .min .t{padding:22px 24px 26px}
 .min p:last-child{margin-bottom:0}
+.min.full{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center}
+.min.full .t{padding:28px 32px}
+.min.full h3{font-size:28px}
+.grads{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:24px}
+.grads h4{grid-column:1/-1;margin:0;font-family:var(--serif);font-size:20px}
+.min .grads .photo{grid-column:span 2;aspect-ratio:4/3;border-radius:12px}
+.min .grads .g4,.min .grads .g5,.min .grads .g6{aspect-ratio:13/6}
+@media(max-width:760px){.min.full{grid-template-columns:1fr}.min.full .t{padding:22px 24px 6px}.min.full h3{font-size:21px}.grads{padding:16px;gap:8px}.min .grads .photo{grid-column:span 6}.min .grads .g2,.min .grads .g3{grid-column:span 3}}
 .verse{margin-top:12px;padding:10px 14px;border-left:3px solid var(--goldbg);background:color-mix(in srgb,var(--goldbg) 10%,transparent);font-family:var(--serif);font-size:15.5px;border-radius:0 10px 10px 0}
 
 /* story */
@@ -505,16 +513,18 @@ const nums=[
 ];
 $('nums').innerHTML=nums.map(([k,e,l,s])=>`<div><strong>${T(k,e)}</strong><span class="l">${l}</span><small>${s}</small></div>`).join('');
 
+const grads=['졸업생들과 가족, 홍성남 선교사','졸업생과 가족, 홍성남·김명선 선교사 부부','졸업생과 가족, 홍성남 선교사','졸업생 두 명과 홍성남 선교사','졸업생과 가족, 홍성남 선교사','졸업생과 가족들, 홍성남 선교사'];
+const gradHtml=`<div class="grads"><h4>${T('쿠미대학교 졸업식에서','At the Kumi University graduation')}</h4>${grads.map((a,i)=>`<figure class="photo g${i+1}"><img src="images/graduation-${i+1}.jpg" loading="lazy" alt="${a}"></figure>`).join('')}</div>`;
 const mins=[
  ['taekwondo.jpg','태권도복을 입고 주먹을 들어 보이는 사범과 제자들',T('태권도 선교','Taekwondo Mission'),T('쿠미대학교 태권도부를 중심으로 어린이, 청소년, 대학생, 주민에게 예절과 인내, 절제와 용기를 가르칩니다. 수련으로 몸과 마음을 다진 청년들이 우간다 군 선발 시험에 잇따라 합격하며 자립의 길을 열고 있습니다. 기술을 넘어 인격과 신앙을 갖춘 제자를 세웁니다.','At Kumi University, children, youth, students and neighbours learn courtesy, perseverance, self-control and courage. Many trainees have gone on to pass Uganda\'s army selection — a path to a stable livelihood. The goal is disciples of character and faith.'),T('“너희는 가서 모든 민족을 제자로 삼아” — 마태복음 28:19','“Go and make disciples of all nations.” — Matthew 28:19')],
  ['children.jpg','공책과 간식을 들어 보이는 어린이들과 선생님들',T('어린이 선교','Children\'s Ministry'),T('아이들에게 하나님의 사랑과 복음을 전하며 믿음과 소망을 심습니다. 오늘의 어린이가 내일의 우간다를 이끌 일꾼으로 자라기를 기도합니다.','Sharing God\'s love and the gospel with children, planting faith and hope in tomorrow\'s leaders.')],
  ['meals.jpg','식탁에 둘러앉아 식사하는 어린이들',T('어린이 급식','Feeding Ministry'),T('매주 토요일 400~500명의 아이에게 식사를 나눕니다. 한 끼는 배고픔을 넘어, 아이들이 배움과 꿈을 이어가게 하는 사랑입니다.','Every Saturday 400–500 children share a meal — love that lets them keep learning and dreaming.'),T('“너희가 먹을 것을 주라” — 마가복음 6:37','“You give them something to eat.” — Mark 6:37')],
  ['intercession.jpg','함께 모여 앉은 성도들',T('중보기도','Intercessory Prayer'),T('개인과 가정, 지역이 기도로 회복되도록 섬깁니다. 특히 홀로 자녀를 키우는 어머니들과 함께 기도하며, 현지인이 스스로 이끄는 기도 공동체를 세웁니다.','Praying for the restoration of people, families and communities — especially with single mothers — toward locally led prayer groups.'),T('“쉬지 말고 기도하라” — 데살로니가전서 5:17','“Pray continually.” — 1 Thessalonians 5:17')],
  ['relief.jpg','식량 자루를 받아 이고 돌아가는 주민들',T('구제','Relief'),T('어려운 가정과 소외된 이웃을 돌봅니다. 일방적 지원을 넘어 공동체가 존엄과 자립의 힘을 되찾도록 돕습니다.','Caring for struggling families while helping communities regain dignity and self-reliance.')],
- ['scholarship.jpg','장학증서를 들어 보이는 태권도 제자들과 홍성남·김명선 선교사',T('장학금','Scholarships'),T('가난 때문에 학업을 멈출 위기의 아이들과 청소년에게 장학금을 지원합니다.','Helping children and youth stay in school when poverty threatens to stop them.')],
- ['','',T('학교 기도 운동','School Prayer Movement'),T('진자 지역 학교를 중심으로 다음 세대가 말씀과 기도 안에서 자라도록 기도 운동을 펼칩니다.','A prayer movement in Jinja schools so the next generation grows in the Word and prayer.')]
+ ['','',T('학교 기도 운동','School Prayer Movement'),T('진자 지역 학교를 중심으로 다음 세대가 말씀과 기도 안에서 자라도록 기도 운동을 펼칩니다.','A prayer movement in Jinja schools so the next generation grows in the Word and prayer.')],
+ ['scholarship.jpg','장학증서를 들어 보이는 태권도 제자들과 홍성남·김명선 선교사',T('장학금','Scholarships'),T('가난 때문에 학업을 멈출 위기의 아이들과 청소년에게 장학금을 지원합니다.','Helping children and youth stay in school when poverty threatens to stop them.'),'',1]
 ];
-$('mins').innerHTML=mins.map(([f,a,h,p,v])=>`<article class="min">${f?`<figure class="photo"><img src="images/${f}" loading="lazy" alt="${a}"></figure>`:''}<div class="t"><h3>${h}</h3><p>${p}</p>${v?`<p class="verse">${v}</p>`:''}</div></article>`).join('');
+$('mins').innerHTML=mins.map(([f,a,h,p,v,g])=>`<article class="min${g?' full':''}">${f?`<figure class="photo"><img src="images/${f}" loading="lazy" alt="${a}"></figure>`:''}<div class="t"><h3>${h}</h3><p>${p}</p>${v?`<p class="verse">${v}</p>`:''}</div>${g?gradHtml:''}</article>`).join('');
 
 const press=[
  ['연합뉴스','Yonhap News','2026.12.11',T('우간다 쿠미대 태권도부, 현지 청소년 자립·유단자 배출 결실','Kumi University taekwondo helps local youth toward self-reliance'),T('태권도진흥재단 사업으로 20명 유단자 배출, 지도자 세미나 개최, 청소년들의 군 선발 합격 소식을 전했습니다. 홍 사범을 국기원 7단으로 소개했습니다.','Reports 20 new black belts, instructor seminars and trainees passing army selection; introduces Master Hong as Kukkiwon 7th Dan.'),'https://www.koreancenter.or.kr/news/articleView.html?idxno=1452999',1],
