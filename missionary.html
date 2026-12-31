@@ -511,7 +511,7 @@ const mins=[
  ['meals.jpg','식탁에 둘러앉아 식사하는 어린이들',T('어린이 급식','Feeding Ministry'),T('매주 토요일 400~500명의 아이에게 식사를 나눕니다. 한 끼는 배고픔을 넘어, 아이들이 배움과 꿈을 이어가게 하는 사랑입니다.','Every Saturday 400–500 children share a meal — love that lets them keep learning and dreaming.'),T('“너희가 먹을 것을 주라” — 마가복음 6:37','“You give them something to eat.” — Mark 6:37')],
  ['intercession.jpg','함께 모여 앉은 성도들',T('중보기도','Intercessory Prayer'),T('개인과 가정, 지역이 기도로 회복되도록 섬깁니다. 특히 홀로 자녀를 키우는 어머니들과 함께 기도하며, 현지인이 스스로 이끄는 기도 공동체를 세웁니다.','Praying for the restoration of people, families and communities — especially with single mothers — toward locally led prayer groups.'),T('“쉬지 말고 기도하라” — 데살로니가전서 5:17','“Pray continually.” — 1 Thessalonians 5:17')],
  ['relief.jpg','식량 자루를 받아 이고 돌아가는 주민들',T('구제','Relief'),T('어려운 가정과 소외된 이웃을 돌봅니다. 일방적 지원을 넘어 공동체가 존엄과 자립의 힘을 되찾도록 돕습니다.','Caring for struggling families while helping communities regain dignity and self-reliance.')],
- ['','',T('장학금','Scholarships'),T('가난 때문에 학업을 멈출 위기의 아이들과 청소년에게 장학금을 지원합니다.','Helping children and youth stay in school when poverty threatens to stop them.')],
+ ['scholarship.jpg','장학증서를 들어 보이는 태권도 제자들과 홍성남·김명선 선교사',T('장학금','Scholarships'),T('가난 때문에 학업을 멈출 위기의 아이들과 청소년에게 장학금을 지원합니다.','Helping children and youth stay in school when poverty threatens to stop them.')],
  ['','',T('학교 기도 운동','School Prayer Movement'),T('진자 지역 학교를 중심으로 다음 세대가 말씀과 기도 안에서 자라도록 기도 운동을 펼칩니다.','A prayer movement in Jinja schools so the next generation grows in the Word and prayer.')]
 ];
 $('mins').innerHTML=mins.map(([f,a,h,p,v])=>`<article class="min">${f?`<figure class="photo"><img src="images/${f}" loading="lazy" alt="${a}"></figure>`:''}<div class="t"><h3>${h}</h3><p>${p}</p>${v?`<p class="verse">${v}</p>`:''}</div></article>`).join('');
