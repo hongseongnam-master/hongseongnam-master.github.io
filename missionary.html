@@ -543,8 +543,8 @@ const kids=['천막 아래에서 풍선을 들고 뛰노는 어린이들','두 �
 const kidHtml=`<div class="grads six"><h4>${T('아이들과 함께한 시간','Time with the children')}</h4>${kids.map((a,i)=>`<figure class="photo"><img src="images/children-${i+1}.jpg" loading="lazy" alt="${a}"></figure>`).join('')}</div>`;
 const meals=['풀밭에 둘러앉아 밥을 먹으며 활짝 웃는 어린이들','급식을 기다리며 손을 흔드는 어린이들','식탁에 앉아 포쇼와 콩을 먹는 어린이들','접시에 음식을 받는 어린이와 청소년들','음식을 받는 태권도 수련생들','식당 안 식탁과 바닥에 가득 앉아 식사하는 어린이들'];
 const mealHtml=`<div class="grads six"><h4>${T('함께 나누는 밥상','Sharing a meal together')}</h4>${meals.map((a,i)=>`<figure class="photo"><img src="images/meals-${i+1}.jpg" loading="lazy" alt="${a}"></figure>`).join('')}</div>`;
-const reliefs=['옥수숫가루와 생필품을 전하는 홍성남 선교사와 받는 주민','식량을 받고 한글 감사 인사를 들어 보이는 주민들과 김명선 선교사','옥수숫가루와 생필품을 쌓아 놓고 모인 주민들과 봉사자들','빵과 음료를 들어 보이는 어린이들','천막 아래에서 빵과 음료를 들어 보이는 어린이들'];
-const reliefHtml=`<div class="grads five"><h4>${T('나눔의 현장에서','Scenes of sharing')}</h4>${reliefs.map((a,i)=>`<figure class="photo"><img src="images/relief-${i+1}.jpg" loading="lazy" alt="${a}"></figure>`).join('')}</div>`;
+const reliefs=['옥수숫가루와 생필품을 전하는 홍성남 선교사와 받는 주민','식량을 받고 한글 감사 인사를 들어 보이는 주민들과 김명선 선교사','옥수숫가루와 생필품을 쌓아 놓고 모인 주민들과 봉사자들','빵과 음료를 들어 보이는 어린이들','천막 아래에서 빵과 음료를 들어 보이는 어린이들','옥수숫가루를 받고 활짝 웃으며 손을 흔드는 주민들과 김명선 선교사'];
+const reliefHtml=`<div class="grads six"><h4>${T('나눔의 현장에서','Scenes of sharing')}</h4>${[6,1,2,3,4,5].map(n=>`<figure class="photo"><img src="images/relief-${n}.jpg" loading="lazy" alt="${reliefs[n-1]}"></figure>`).join('')}</div>`;
 const schools=['교실에서 손뼉 치며 찬양하는 어린이들','교실에 서서 손뼉 치며 찬양하는 중고등학생들','간식과 소책자를 들어 보이는 어린이들','바닥에 둘러앉아 이야기를 듣는 유치원 아이들','예배당에서 함께 율동하는 어린이들'];
 const schoolHtml=`<div class="grads five"><h4>${T('기도 운동 현장에서','Scenes from the prayer movement')}</h4>${schools.map((a,i)=>`<figure class="photo"><img src="images/school-prayer-${i+1}.jpg" loading="lazy" alt="${a}"></figure>`).join('')}</div>`;
 const gradHtml=`<div class="grads"><h4>${T('장학금으로 공부한 학생들의 졸업식','Graduation day for our scholarship students')}</h4>${grads.map((a,i)=>`<figure class="photo g${i+1}"><img src="images/graduation-${i+1}.jpg" loading="lazy" alt="${a}"></figure>`).join('')}</div>`;
