@@ -514,7 +514,7 @@ const nums=[
 $('nums').innerHTML=nums.map(([k,e,l,s])=>`<div><strong>${T(k,e)}</strong><span class="l">${l}</span><small>${s}</small></div>`).join('');
 
 const grads=['졸업생들과 가족, 홍성남 선교사','졸업생과 가족, 홍성남·김명선 선교사 부부','졸업생과 가족, 홍성남 선교사','졸업생 두 명과 홍성남 선교사','졸업생과 가족, 홍성남 선교사','졸업생과 가족들, 홍성남 선교사'];
-const gradHtml=`<div class="grads"><h4>${T('쿠미대학교 졸업식에서','At the Kumi University graduation')}</h4>${grads.map((a,i)=>`<figure class="photo g${i+1}"><img src="images/graduation-${i+1}.jpg" loading="lazy" alt="${a}"></figure>`).join('')}</div>`;
+const gradHtml=`<div class="grads"><h4>${T('장학금으로 공부한 학생들의 졸업식','Graduation day for our scholarship students')}</h4>${grads.map((a,i)=>`<figure class="photo g${i+1}"><img src="images/graduation-${i+1}.jpg" loading="lazy" alt="${a}"></figure>`).join('')}</div>`;
 const mins=[
  ['taekwondo.jpg','태권도복을 입고 주먹을 들어 보이는 사범과 제자들',T('태권도 선교','Taekwondo Mission'),T('쿠미대학교 태권도부를 중심으로 어린이, 청소년, 대학생, 주민에게 예절과 인내, 절제와 용기를 가르칩니다. 수련으로 몸과 마음을 다진 청년들이 우간다 군 선발 시험에 잇따라 합격하며 자립의 길을 열고 있습니다. 기술을 넘어 인격과 신앙을 갖춘 제자를 세웁니다.','At Kumi University, children, youth, students and neighbours learn courtesy, perseverance, self-control and courage. Many trainees have gone on to pass Uganda\'s army selection — a path to a stable livelihood. The goal is disciples of character and faith.'),T('“너희는 가서 모든 민족을 제자로 삼아” — 마태복음 28:19','“Go and make disciples of all nations.” — Matthew 28:19')],
  ['children.jpg','공책과 간식을 들어 보이는 어린이들과 선생님들',T('어린이 선교','Children\'s Ministry'),T('아이들에게 하나님의 사랑과 복음을 전하며 믿음과 소망을 심습니다. 오늘의 어린이가 내일의 우간다를 이끌 일꾼으로 자라기를 기도합니다.','Sharing God\'s love and the gospel with children, planting faith and hope in tomorrow\'s leaders.')],
