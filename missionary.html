@@ -123,6 +123,7 @@ ul.facts li:first-child{border-top:0}
 .min .grads .photo{grid-column:span 2;aspect-ratio:4/3;border-radius:12px}
 .min .grads .g4,.min .grads .g5,.min .grads .g6{aspect-ratio:13/6}
 .min .five .photo,.min .six .photo{aspect-ratio:16/9}
+.min .wide .photo{aspect-ratio:2/1}
 .min .seven .photo{aspect-ratio:2/1}
 .min .seven .photo:nth-of-type(-n+4),.min .ten .photo:nth-of-type(-n+4){grid-column:span 3}
 .min .five .photo:nth-of-type(-n+2){grid-column:span 3}
@@ -539,6 +540,8 @@ const tkdHtml=`<div class="grads seven"><h4>${T('태권도 훈련과 기도','Tr
 const prayers=['천막 아래에서 손을 들고 간절히 기도하는 사람들','무대에서 두 손을 들고 예배를 인도하는 김명선 선교사와 찬양팀','예배당을 가득 메우고 앉은 사람들','풍선으로 꾸민 천막 아래 모여 손뼉 치며 찬양하는 사람들','천막 아래 모여 말씀을 듣는 사람들','부활절에 모여 함께 예배하는 사람들','두 손을 든 사람들과 함께 기도를 인도하는 김명선 선교사','천막을 가득 메우고 두 손 들어 기도하는 사람들','눈을 감고 손을 들어 간절히 기도하는 사람들','2026년 캠프 현수막 아래에서 찬양을 인도하는 찬양팀'];
 const prayerOrder=[7,8,9,10,1,2,3,4,5,6];
 const prayerHtml=`<div class="grads six ten"><h4>${T('함께 드리는 기도와 예배','Praying and worshipping together')}</h4>${prayerOrder.map(n=>`<figure class="photo"><img src="images/intercession-${n}.jpg" loading="lazy" alt="${prayers[n-1]}"></figure>`).join('')}</div>`;
+const camps=['2026년 캠프 현수막을 들고 잔디밭에 모인 청소년들과 김명선 선교사','2026년 캠프 현수막을 들고 활짝 웃는 참가자들과 김명선 선교사','캠프 무대에 나란히 선 청소년들과 홍성남 선교사','캠프에서 부부에게 성경을 선물하는 홍성남·김명선 선교사','눈을 감고 손을 들어 찬양하는 청소년들','천막 아래에서 찬양 인도자를 따라 노래하는 청소년들','잔디밭 천막 아래 앉아 말씀을 듣는 청소년들','손을 뻗어 함께 기도하는 캠프 참가자들과 홍성남 선교사','2026년 캠프 현수막을 들고 손을 흔드는 참가자들과 김명선 선교사','꽃을 높이 들고 찍은 캠프 단체 사진'];
+const campHtml=`<div class="grads six ten wide"><h4>${T('2026년 캠프 현장에서','Scenes from the 2026 camps')}</h4>${camps.map((a,i)=>`<figure class="photo"><img src="images/camp-${i+1}.jpg" loading="lazy" alt="${a}"></figure>`).join('')}</div>`;
 const kids=['천막 아래에서 풍선을 들고 뛰노는 어린이들','두 손을 모으고 기도하는 어린이들','잔디밭에 앉아 그림책을 읽는 어린이들','마당에 모여 두 손을 모으고 기도하는 어린이들','한자리에 모여 이야기에 귀 기울이는 어린이들','예배당에서 두 손을 들고 찬양하는 어린이들'];
 const kidHtml=`<div class="grads six"><h4>${T('아이들과 함께한 시간','Time with the children')}</h4>${kids.map((a,i)=>`<figure class="photo"><img src="images/children-${i+1}.jpg" loading="lazy" alt="${a}"></figure>`).join('')}</div>`;
 const meals=['풀밭에 둘러앉아 밥을 먹으며 활짝 웃는 어린이들','급식을 기다리며 손을 흔드는 어린이들','식탁에 앉아 포쇼와 콩을 먹는 어린이들','접시에 음식을 받는 어린이와 청소년들','음식을 받는 태권도 수련생들','식당 안 식탁과 바닥에 가득 앉아 식사하는 어린이들'];
@@ -555,7 +558,7 @@ const mins=[
  ['meals.jpg','식탁에 둘러앉아 식사하는 어린이들',T('어린이 급식','Feeding Ministry'),T('매주 토요일 400~500명의 아이에게 식사를 나눕니다. 한 끼는 배고픔을 넘어, 아이들이 배움과 꿈을 이어가게 하는 사랑입니다.','Every Saturday 400–500 children share a meal — love that lets them keep learning and dreaming.'),T('“너희가 먹을 것을 주라” — 마가복음 6:37','“You give them something to eat.” — Mark 6:37'),mealHtml],
  ['relief.jpg','식량 자루를 받아 이고 돌아가는 주민들',T('구제','Relief'),T('어려운 가정과 소외된 이웃을 돌봅니다. 일방적 지원을 넘어 공동체가 존엄과 자립의 힘을 되찾도록 돕습니다.','Caring for struggling families while helping communities regain dignity and self-reliance.'),'',reliefHtml],
  ['school-prayer-0.jpg','둥글게 서서 함께 기도하는 학생들',T('학교 기도 운동','School Prayer Movement'),T('진자 지역 학교를 중심으로 다음 세대가 말씀과 기도 안에서 자라도록 기도 운동을 펼칩니다.','A prayer movement in Jinja schools so the next generation grows in the Word and prayer.'),'',schoolHtml],
- ['intercession-10.jpg','2026년 캠프 현수막 아래에서 찬양을 인도하는 찬양팀과 참가자들',T('캠프 사역','Camp Ministry'),T('교사 캠프, 청소년 캠프, 선교 캠프를 엽니다. 함께 예배하고 찬양하고 기도하며, 하나님의 빛을 비추는 사람으로 일어서도록 돕습니다.','We hold teachers\' camps, youth camps and mission camps, where people worship, sing and pray together and are encouraged to rise and shine God\'s light.'),T('“일어나라 빛을 발하라” — 이사야 60:1','“Arise, shine, for your light has come.” — Isaiah 60:1'),' '],
+ ['camp-0.jpg','2026년 캠프 현수막을 들고 함께 웃는 참가자들과 홍성남·김명선 선교사',T('캠프 사역','Camp Ministry'),T('교사 캠프, 청소년 캠프, 선교 캠프를 엽니다. 함께 예배하고 찬양하고 기도하며, 하나님의 빛을 비추는 사람으로 일어서도록 돕습니다.','We hold teachers\' camps, youth camps and mission camps, where people worship, sing and pray together and are encouraged to rise and shine God\'s light.'),T('“일어나라 빛을 발하라” — 이사야 60:1','“Arise, shine, for your light has come.” — Isaiah 60:1'),campHtml],
  ['scholarship.jpg','장학증서를 들어 보이는 태권도 제자들과 홍성남·김명선 선교사',T('장학금','Scholarships'),T('가난 때문에 학업을 멈출 위기의 중·고등학생과 대학생에게 장학금을 지원합니다.','Helping secondary school and university students continue their studies when poverty threatens to stop them.'),'',gradHtml]
 ];
 $('mins').innerHTML=mins.map(([f,a,h,p,v,g])=>`<article class="min${g?' full':''}">${f?`<figure class="photo"><img src="images/${f}" loading="lazy" alt="${a}"></figure>`:''}<div class="t"><h3>${h}</h3><p>${p}</p>${v?`<p class="verse">${v}</p>`:''}</div>${g||''}</article>`).join('');
