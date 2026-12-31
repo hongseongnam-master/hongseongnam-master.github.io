@@ -191,7 +191,13 @@ ol.pray li::before{content:counter(p);font-family:var(--serif);font-weight:800;f
 
 /* gallery, letters */
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:26px}
-.gal .photo{aspect-ratio:4/3}
+.gal .photo{aspect-ratio:16/9}
+.galtabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.galtabs button{min-height:44px;padding:8px 16px;border-color:var(--line);background:var(--card)}
+.galtabs button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#f6efd9}
+.galtabs small{font-size:14px;opacity:.75}
+.galmore{margin:24px auto 0;display:flex}
+@media(max-width:640px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.gal .photo{border-radius:12px}}
 .letters{list-style:none;padding:0;margin:22px 0 0;max-width:640px}
 .letters li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
 .letters a{font-weight:700;font-size:19px}
@@ -441,7 +447,9 @@ footer a{color:#f3d777}
   <div class="kick">Mission Gallery</div>
   <h2><span class="ko">선교 현장 갤러리</span><span class="en">Mission gallery</span></h2>
   <p class="lead"><span class="ko">실제 선교 현장 사진입니다. 사진을 누르면 크게 볼 수 있습니다.</span><span class="en">Real photos from the field. Tap to enlarge.</span></p>
+  <div class="galtabs" id="galTabs" role="group" aria-label="사역별로 보기 / Filter by ministry"></div>
   <div class="gal" id="gal"></div>
+  <button type="button" id="galMore" class="galmore"></button>
  </div>
 </section>
 
@@ -617,8 +625,31 @@ $('prayList').innerHTML=pray.map(([k,e])=>`<li><span>${T(k,e)}</span></li>`).joi
 const areas=[['어린이 급식','Children\'s meals'],['태권도복 · 훈련용품','Uniforms & gear'],['어린이 장학금','Scholarships'],['구제 사역','Relief'],['태권도 제자훈련학교','Discipleship school'],['중보기도학교','School of intercession'],['일반 선교 후원','General support']];
 $('areas').innerHTML=areas.map(([k,e])=>`<span class="a">${T(k,e)}</span>`).join('');
 
-const gal=[['성탄절 축제','Christmas festival','hero.jpg'],['태권도 사범과 제자들','Taekwondo instructors and students','images/taekwondo.jpg'],['어린이 사역','Children\'s ministry','images/children.jpg'],['어린이 급식','Children\'s meals','images/meals.jpg'],['중보기도 모임','Prayer meeting','images/intercession.jpg'],['식량 나눔','Food relief','images/relief.jpg'],['거룩한 불 기도운동','Holy Fire Prayer Movement','images/holy-fire.jpg']];
-$('gal').innerHTML=gal.map(([k,e,s])=>`<figure class="photo"><img src="${s}" loading="lazy" alt="${k}"><figcaption>${T(k,e)}</figcaption></figure>`).join('');
+const set=(name,arr)=>arr.map((a,i)=>[`images/${name}-${i+1}.jpg`,a]);
+const galCats=[
+ [T('태권도','Taekwondo'),[['images/taekwondo.jpg','태권도복을 입고 주먹을 들어 보이는 사범과 제자들'],['images/family.jpg','태권도복을 입고 어깨동무한 홍성남·김명선 선교사 가족'],...set('taekwondo',tkds)]],
+ [T('어린이','Children'),[['hero.jpg','성탄절 행사에 모인 어린이들과 태권도 사범들'],['images/children.jpg','공책과 간식을 들어 보이는 어린이들과 선생님들'],...set('children',kids)]],
+ [T('중보기도','Prayer'),[...prayerOrder.map(n=>[`images/intercession-${n}.jpg`,prayers[n-1]]),['images/intercession.jpg','함께 모여 앉은 성도들'],['images/holy-fire.jpg','거룩한 불 기도운동에서 말씀을 전하는 모습']]],
+ [T('어린이 급식','Meals'),[['images/meals.jpg','식탁에 둘러앉아 식사하는 어린이들'],...set('meals',meals)]],
+ [T('구제','Relief'),[['images/relief-6.jpg',reliefs[5]],['images/relief.jpg','식량 자루를 받아 이고 돌아가는 주민들'],...set('relief',reliefs.slice(0,5))]],
+ [T('학교 기도 운동','School prayer'),[['images/school-prayer-0.jpg','둥글게 서서 함께 기도하는 학생들'],...set('school-prayer',schools)]],
+ [T('캠프','Camps'),[['images/camp-0.jpg','2026년 캠프 현수막을 들고 함께 웃는 참가자들과 홍성남·김명선 선교사'],...set('camp',camps)]],
+ [T('장학금','Scholarships'),[['images/scholarship.jpg','장학증서를 들어 보이는 태권도 제자들과 홍성남·김명선 선교사'],...set('graduation',grads)]]
+];
+const galAll=[];for(let i=0;galCats.some(c=>c[1][i]);i++)galCats.forEach(([n,ps])=>{if(ps[i])galAll.push([...ps[i],n])});
+let galCat=-1,galOpen=false;const galFirst=12;
+const drawGal=()=>{
+ const list=galCat<0?galAll:galCats[galCat][1].map(x=>[...x,galCats[galCat][0]]);
+ const show=galCat<0&&!galOpen?list.slice(0,galFirst):list;
+ $('gal').innerHTML=show.map(([s,a,n])=>`<figure class="photo"><img src="${s}" loading="lazy" alt="${a}"><figcaption>${n}</figcaption></figure>`).join('');
+ $('galMore').hidden=show.length===list.length;
+ $('galMore').innerHTML=T(`사진 ${list.length}장 모두 보기`,`Show all ${list.length} photos`);
+ $('galTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===galCat));
+};
+$('galTabs').innerHTML=[[T('전체','All'),galAll],...galCats].map(([n,ps],i)=>`<button type="button" data-c="${i-1}">${n} <small>${ps.length}</small></button>`).join('');
+$('galTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;galCat=+b.dataset.c;galOpen=false;drawGal()});
+$('galMore').addEventListener('click',()=>{galOpen=true;drawGal()});
+drawGal();
 
 const isKo=()=>document.documentElement.lang!=='en';
 const setLang=l=>{document.documentElement.lang=l;$('lang').textContent=l==='en'?'한국어':'EN';try{localStorage.setItem('lang',l)}catch(e){}};
