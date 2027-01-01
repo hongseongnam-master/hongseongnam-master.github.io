@@ -142,6 +142,12 @@ ul.facts li:first-child{border-top:0}
 .steps b{display:block;font-family:var(--serif);font-size:20px;color:#f3d777}
 @media(max-width:640px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .story .photo{aspect-ratio:2/1;margin:30px 0}
+.story .photo:has(+.trio){margin-bottom:12px}
+.trio{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr);gap:12px;margin-bottom:34px}
+.trio .photo{margin:0}
+.trio .photo:first-child{grid-row:span 2;aspect-ratio:auto}
+.trio .photo:first-child img{position:absolute;inset:0;object-position:50% 40%}
+@media(max-width:560px){.trio{grid-template-columns:minmax(0,1fr)}.trio .photo:first-child{grid-row:auto;aspect-ratio:1;order:3}}
 .story .end{font-family:var(--serif);font-size:22px;color:#f3d777}
 
 /* media */
@@ -379,6 +385,11 @@ footer a{color:#f3d777}
   <p class="ko">작은 나눔은 어린이 급식 사역이 되었습니다. 이제 매주 토요일, 수백 명의 아이가 따뜻한 식사를 함께 나눕니다.</p>
   <p class="en">That small sharing became a feeding ministry. Now every Saturday, hundreds of children share a warm meal.</p>
   <figure class="photo"><img src="images/meals.jpg" loading="lazy" alt="식탁에 둘러앉아 식사하는 어린이들"></figure>
+  <div class="trio">
+   <figure class="photo"><img src="images/story-1.jpg" loading="lazy" alt="빵을 한입 베어 문 아기"></figure>
+   <figure class="photo"><img src="images/story-2.jpg" loading="lazy" alt="나무 그늘에 둘러앉아 밥을 먹으며 활짝 웃는 어린이들"></figure>
+   <figure class="photo"><img src="images/story-3.jpg" loading="lazy" alt="엄지를 들어 보이며 함께 밥을 먹는 어린이들"></figure>
+  </div>
   <p class="end"><span class="ko">태권도로 만난 아이들, 사랑으로 품은 아이들,<br>복음으로 세워갈 아이들.</span><span class="en">Met through taekwondo, embraced in love, raised up by the gospel.</span></p>
   <p class="verse"><span class="ko">“너희가 먹을 것을 주라” — 마가복음 6:37</span><span class="en">“You give them something to eat.” — Mark 6:37</span></p>
  </div>
@@ -633,7 +644,7 @@ const galCats=[
  [T('태권도','Taekwondo'),[['images/taekwondo.jpg','태권도복을 입고 주먹을 들어 보이는 사범과 제자들'],['images/family.jpg','태권도복을 입고 어깨동무한 홍성남·김명선 선교사 가족'],...set('taekwondo',tkds)]],
  [T('어린이','Children'),[['hero.jpg','성탄절 행사에 모인 어린이들과 태권도 사범들'],['images/children.jpg','공책과 간식을 들어 보이는 어린이들과 선생님들'],...set('children',kids)]],
  [T('중보기도','Prayer'),[...prayerOrder.map(n=>[`images/intercession-${n}.jpg`,prayers[n-1]]),['images/intercession.jpg','함께 모여 앉은 성도들'],['images/holy-fire.jpg','거룩한 불 기도운동에서 말씀을 전하는 모습']]],
- [T('어린이 급식','Meals'),[['images/meals.jpg','식탁에 둘러앉아 식사하는 어린이들'],...set('meals',meals)]],
+ [T('어린이 급식','Meals'),[['images/meals.jpg','식탁에 둘러앉아 식사하는 어린이들'],...set('meals',meals),['images/story-1.jpg','빵을 한입 베어 문 아기'],['images/story-2.jpg','나무 그늘에 둘러앉아 밥을 먹으며 활짝 웃는 어린이들'],['images/story-3.jpg','엄지를 들어 보이며 함께 밥을 먹는 어린이들']]],
  [T('구제','Relief'),[['images/relief-6.jpg',reliefs[5]],['images/relief.jpg','식량 자루를 받아 이고 돌아가는 주민들'],...set('relief',reliefs.slice(0,5))]],
  [T('학교 기도 운동','School prayer'),[['images/school-prayer-0.jpg','둥글게 서서 함께 기도하는 학생들'],...set('school-prayer',schools)]],
  [T('캠프','Camps'),[['images/camp-0.jpg','2026년 캠프 현수막을 들고 함께 웃는 참가자들과 홍성남·김명선 선교사'],...set('camp',camps)]],
