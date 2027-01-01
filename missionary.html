@@ -636,7 +636,7 @@ const pray=[
 ];
 $('prayList').innerHTML=pray.map(([k,e])=>`<li><span>${T(k,e)}</span></li>`).join('');
 
-const areas=[['어린이 급식','Children\'s meals'],['태권도복 · 훈련용품','Uniforms & gear'],['어린이 장학금','Scholarships'],['구제 사역','Relief'],['태권도 제자훈련학교','Discipleship school'],['중보기도학교','School of intercession'],['일반 선교 후원','General support']];
+const areas=[['어린이 급식','Children\'s meals'],['태권도복 · 훈련용품','Uniforms & gear'],['장학금','Scholarships'],['구제 사역','Relief'],['태권도 제자훈련학교','Discipleship school'],['중보기도학교','School of intercession'],['일반 선교 후원','General support']];
 $('areas').innerHTML=areas.map(([k,e])=>`<span class="a">${T(k,e)}</span>`).join('');
 
 const set=(name,arr)=>arr.map((a,i)=>[`images/${name}-${i+1}.jpg`,a]);
